@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <iomanip>
+#include <string.h>
 using namespace std;
 
 // ==================== SINGLE LINKED LIST (KAMERA) ====================
@@ -23,7 +24,7 @@ int n = 0; // jumlah node kamera
 // deklarasi struct untuk double linked list (riwayat pemesanan)
 struct Riwayat {
 	int idTransaksi;
-	char namaPemesan[50];
+	char namaPemesan[100];
 	int idKamera;
 	char merkKamera[30];
 	int totalBayar;
@@ -217,7 +218,7 @@ void bacaRiwayatDariFile() {
 	
 	Riwayat d;
 	
-	while (fscanf(f, "%d %s %d %s %d", &d.idTransaksi, d.namaPemesan, &d.idKamera, d.merkKamera, &d.totalBayar) != EOF) {
+	while (fscanf(f, "%d %s %d %s %d", &d.idTransaksi, d.namaPemesan, &d.idKamera, d.merkKamera, &d.totalBayar) == 5) {
 		Riwayat *baru = new Riwayat();
 		baru->idTransaksi = d.idTransaksi;
 		
